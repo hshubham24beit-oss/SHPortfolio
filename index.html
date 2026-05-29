@@ -716,7 +716,7 @@
 </section>
 
 
-<section class="contact-section" id="contact"></section>
+<section class="contact-section" id="contact">
 
     <div class="contact-container">
 
@@ -783,11 +783,32 @@
 
             <form id="contact-form">
 
-                <input type="text" placeholder="Full Name" required>
-                <input type="email" placeholder="Email Address" required>
-                <input type="text" placeholder="Subject">
+                <input 
+                    type="text" 
+                    name="name"
+                    placeholder="Full Name" 
+                    required
+                >
 
-                <textarea rows="6" placeholder="Message"></textarea>
+                <input 
+                    type="email" 
+                    name="email"
+                    placeholder="Email Address" 
+                    required
+                >
+
+                <input 
+                    type="text" 
+                    name="subject"
+                    placeholder="Subject"
+                >
+
+                <textarea 
+                    name="message"
+                    rows="6" 
+                    placeholder="Message"
+                    required
+                ></textarea>
 
                 <button type="submit">
                     Send Message →
@@ -868,6 +889,7 @@
 </footer>
 
 <!-- ================= JS ================= -->
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
 <script>
 
 /* ================= TYPING EFFECT ================= */
@@ -1000,7 +1022,7 @@ document.addEventListener("DOMContentLoaded", function () {
     emailjs.init("xXIu9EQdSxQi7khjU"); 
     // 👉 replace this with your EmailJS public key
 
-    const form = document.querySelector(".contact-right form");
+    const form = document.querySelector("#contact-form");
 
     form.addEventListener("submit", function (e) {
         e.preventDefault();
@@ -1011,7 +1033,14 @@ document.addEventListener("DOMContentLoaded", function () {
             this
         ).then(() => {
 
-            alert("Message sent successfully ✔");
+            // alert("Message sent successfully ✔");
+            const toast = document.getElementById("toast");
+
+            toast.classList.add("show");
+
+            setTimeout(() => {
+                toast.classList.remove("show");
+            }, 3000);
 
             form.reset();
 
@@ -1025,5 +1054,10 @@ document.addEventListener("DOMContentLoaded", function () {
 });
 
 </script>
+
+<div id="toast" class="toast">
+    Message sent successfully ✔
+</div>
+
 </body>
 </html>
